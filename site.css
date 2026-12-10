@@ -263,12 +263,25 @@ address .ico{color:var(--red);margin-top:.1rem}
   .where{grid-template-columns:1fr 1.25fr;align-items:stretch}
 }
 
-/* Lock screen styles exist in g.js; print is blocked */
+/* Print is blocked */
 @media print{body{display:none!important}}
-/* Without the guard, nothing shows */
-html:not(.bb-k7) body > :not(.ribbon){display:none!important}
 @media (max-width:22.5rem){
   .dock{gap:.5rem}
   .dock__status{font-size:.85rem}
   .dock .btn{padding:.6rem .8rem;font-size:1rem;gap:.35rem}
 }
+
+/* Trava de prévia: tudo escondido até o app.js liberar o domínio */
+html.trancado body>*:not(.trava):not(noscript){visibility:hidden}
+.trava[hidden]{display:none}
+.trava{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;padding:var(--gutter);overflow:auto;
+  background:var(--red) var(--star) center top/2.5rem 1.25rem repeat-x;color:var(--cream);text-align:center;-webkit-user-select:none;user-select:none}
+.trava::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.25rem;background:var(--star) center/2.5rem 1.25rem repeat-x}
+.trava__box{display:grid;justify-items:center;gap:var(--m);max-width:28rem}
+.trava__lock{width:4.5rem;height:4.5rem;filter:drop-shadow(0 .4rem .8rem rgba(26,11,12,.45))}
+.trava__title{margin:0;font:400 clamp(2rem,8vw,3rem)/1 var(--slab);text-transform:uppercase;text-wrap:balance;text-shadow:0 .06em 0 var(--ox)}
+.trava__text{font-size:1.125rem;line-height:1.55;max-width:34ch}
+.trava__btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.25rem;padding:.8rem 1.5rem;border-radius:.5rem;margin-top:.5rem;
+  background:var(--yellow);color:var(--ink);font:700 1.2rem/1 var(--cond);letter-spacing:.04em;text-transform:uppercase;text-decoration:none;
+  box-shadow:0 .35rem .9rem -.3rem rgba(26,11,12,.55);transition:transform .25s var(--ease)}
+.trava__btn:hover{transform:translateY(-2px)}

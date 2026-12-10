@@ -1,0 +1,10 @@
+.src/
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/questions/
+.impeccable/config.local.json
+.impeccable/direction.json
+.claude/
+PRODUCT.md
+DESIGN.md
+.impeccable/

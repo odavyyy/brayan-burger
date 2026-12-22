@@ -1,0 +1,96 @@
+/* Brayan Burger · navegação e microinterações · (c) 2026 Davy. Todos os direitos reservados.
+   Complementa o site.css. O que esconde conteúdo depende de classe posta pelo ux.js: sem ele, tudo aparece. */
+
+/* Rolagem: --pad é ajustado pelo ux.js conforme o topo vai estar visível ou não no destino */
+html{scroll-padding-top:var(--pad,6.5rem)}
+
+/* Topo inteligente: recolhe por trás da faixa de prévia */
+.top{transition:transform .38s var(--ease),opacity .25s ease-out}
+.top-oculto .top{transform:translateY(-100%);opacity:0;pointer-events:none}
+.top__nav a[aria-current]{background-size:100% 2px}
+/* No celular o topo não tinha atalhos: vira uma faixa que desliza, como a dos burgers */
+@media(max-width:61.99rem){
+ .top{gap:.75rem;padding-right:0}
+ .top__logo{flex:none}
+ .top__nav{display:flex;flex:1;min-width:0;gap:1.25rem;overflow-x:auto;overscroll-behavior-x:contain;padding:0 var(--g) 0 1rem;scrollbar-width:none;white-space:nowrap;-webkit-mask:linear-gradient(90deg,transparent,#000 1rem,#000 calc(100% - 2rem),transparent);mask:linear-gradient(90deg,transparent,#000 1rem,#000 calc(100% - 2rem),transparent)}
+ .top__nav::-webkit-scrollbar{display:none}
+ .top__nav a:first-child{margin-left:auto}
+ .top__nav a:focus-visible{outline-offset:-3px}
+}
+
+/* Progresso: linha amarela no pé da faixa de prévia */
+.progresso{position:fixed;left:0;right:0;top:calc(2rem - 3px);height:3px;z-index:61;background:var(--yellow);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+
+/* Convite pra rolar */
+.desce{transition:opacity .3s,visibility .3s}
+.rolou .desce{opacity:0;visibility:hidden}
+.desce svg{display:block;animation:desce 1.8s ease-in-out infinite}
+.rolou .desce svg{animation-play-state:paused}
+@keyframes desce{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+.desce--link{display:none}
+.desce--dock{position:absolute;left:50%;bottom:calc(100% - 1px);translate:-50%;display:grid;place-items:center;width:3.5rem;height:1.35rem;border-radius:.6rem .6rem 0 0;background:var(--ink);color:var(--yellow);pointer-events:none}
+.desce--dock svg{width:1.1rem;height:1.1rem}
+@media(max-height:37.5rem){.desce--dock{display:none}} /* tela baixa: o conteúdo cortado já avisa, e a aba cobriria o nome do lanche */
+
+/* Voltar ao topo: dentro da barra no celular, na margem lateral no desktop */
+.volta{display:grid;place-items:center;width:2.75rem;height:2.75rem;border-radius:var(--r);background:var(--ink);color:var(--yellow);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.28);opacity:0;visibility:hidden;transform:translateY(.5rem);transition:opacity .25s,visibility .25s,transform .3s var(--ease),background-color .2s}
+.longe .volta{opacity:1;visibility:visible;transform:none}
+.volta svg{transition:transform .25s var(--ease)}
+.longe .volta:active{transform:scale(.92)}
+.volta--solta{display:none}
+.dock .volta{flex:none;margin-left:auto}
+@media(max-width:22.5rem){.dock{gap:.5rem}.dock .status{font-size:.98rem}.dock .btn{padding-inline:.8rem}.dock .btn .ico{display:none}}
+
+/* Entrada durante a rolagem (o movimento é feito no ux.js) */
+.rv{opacity:0}
+
+/* Microinterações */
+.btn .ico,.add .ico{transition:transform .25s var(--ease)}
+.tile,.insta li a{transition:transform .25s var(--ease)}
+.tile:has(.tile__open:active){transform:scale(.985)}
+.insta li a:active{transform:scale(.97)}
+.filtros button,.chips button,.fila__lista button,.qtd button,.x,.limpar{transition:background-color .2s,color .2s,box-shadow .2s,transform .2s var(--ease)}
+.filtros button:active,.chips button:active,.fila__lista button:active,.qtd button:active,.x:active{transform:scale(.95)}
+.seg span,.campo input,.campo textarea{transition:background-color .2s,color .2s,border-color .2s,box-shadow .2s}
+.link,.miudo a,.foot__l a,.fone a,.nota,.limpar{text-decoration-color:currentColor;transition:color .2s,text-decoration-color .2s,opacity .2s}
+.porcoes img{transition:transform .35s var(--ease)}
+.listas li{transition:background-color .2s}
+@media(hover:hover){
+ .btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.96)}
+ .add:hover .ico{transform:rotate(90deg)}
+ .volta:hover{background:#3A1C1E}.volta:hover svg{transform:translateY(-3px)}
+ .porcoes li:hover img{transform:translateY(-2px) scale(1.06)}
+ .listas li:hover{background:var(--tile)}
+ .link:hover,.miudo a:hover,.foot__l a:hover,.fone a:hover,.limpar:hover{text-decoration-color:transparent}
+ .top__logo svg{transition:transform .25s var(--ease)}.top__logo:hover svg{transform:scale(1.03)}
+ .qtd button:not(:disabled):hover{background:rgba(26,11,12,.07)}.x:hover{background:var(--tile)}
+}
+
+/* Espera: enquanto mapa e fotos carregam, o lugar delas já aparece */
+.mapa{background:var(--tile) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23C8102E' stroke-width='2' d='M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z'/%3E%3Ccircle cx='12' cy='10' r='2.3' fill='%23C8102E'/%3E%3C/svg%3E") center/3rem no-repeat}
+.insta li a{background:var(--red-d)}
+
+/* Janelas também saem com suavidade (antes sumiam de uma vez) */
+@supports(transition-behavior:allow-discrete){
+ dialog{transition:opacity .2s,transform .26s ease-in,overlay .26s allow-discrete,display .26s allow-discrete}
+ dialog::backdrop{opacity:0;transition:opacity .26s,overlay .26s allow-discrete,display .26s allow-discrete}
+ dialog[open]::backdrop{opacity:1}
+ @starting-style{dialog[open]::backdrop{opacity:0}}
+ .ficha:not([open]){opacity:0;transform:translateY(2rem);pointer-events:none}
+ .comanda:not([open]){transform:translateX(100%);pointer-events:none}
+}
+/* Sanfonas do cardápio no celular */
+@supports(interpolate-size:allow-keywords){
+ .listas{interpolate-size:allow-keywords}
+ .listas details::details-content{block-size:0;overflow:clip;transition:block-size .32s var(--ease),content-visibility .32s allow-discrete}
+ .listas details[open]::details-content{block-size:auto}
+}
+
+@media(min-width:62rem){
+ .desce--dock{display:none}
+ .desce--link{position:absolute;right:var(--side);bottom:8.75rem;z-index:1;display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;font:700 1.15rem/1 var(--cond);text-decoration:none;color:var(--white)}
+ .desce--link svg{width:1.25rem;height:1.25rem;color:var(--yellow)}
+ .volta--solta{display:grid;position:fixed;z-index:54;right:max(.25rem,calc((var(--g) - 2.75rem)/2));bottom:1.25rem}
+ .ficha{grid-template:minmax(0,1fr) auto/1fr 1.15fr;min-height:32rem}
+}
+@media(prefers-reduced-motion:reduce){.btn:hover,.top-oculto .top,.tile:has(.tile__open:active){transform:none}}
